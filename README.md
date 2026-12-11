@@ -2,6 +2,8 @@
 
 本项目基于 [dsh-pocket](https://github.com/shaobeichen/dsh-pocket) 二次开发，将电脑上的 DSH 网页封装为 Android App，并补充触屏布局和 Liquid Glass 样式。
 
+Android 版二次开发与维护由 [@Ghdhdhhake](https://github.com/Ghdhdhhake) 负责。
+
 > **基础功能足够日常使用。** 发送消息、查看回复和切换会话等常规操作可以直接使用。许多桌面插件还没有适配手机，装上后可能显示不全或无法操作，需要使用者自行适配。嫌麻烦就跳过这些额外插件。
 
 Android 安装包与源码下载见 [GitHub Releases](https://github.com/Ghdhdhhake/dsh-pocket-app-public/releases)。
