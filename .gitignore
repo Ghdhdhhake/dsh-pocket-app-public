@@ -1,0 +1,13 @@
+build/
+*.apk
+*.idsig
+*.p12
+*.jks
+*.keystore
+local-build.ps1
+.env
+.env.*
+*.log
+.idea/
+.vscode/
+.DS_Store

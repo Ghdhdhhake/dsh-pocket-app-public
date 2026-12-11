@@ -1,0 +1,6 @@
+DSH Pocket includes ZXing Core 3.5.3.
+Source: https://github.com/zxing/zxing
+Binary: https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.3/core-3.5.3.jar
+Copyright ZXing authors. Licensed under Apache License 2.0.
+See ZXing-LICENSE.txt in this directory for the complete license.
+Unmodified upstream binary SHA-256: 8d8064c1636fdaef7189dd9055c7d59950a8940a12f2293956446ec3c109fd82

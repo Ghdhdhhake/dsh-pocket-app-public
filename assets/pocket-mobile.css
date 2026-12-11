@@ -1,0 +1,1402 @@
+/* DSH Pocket mobile layout + Liquid Glass controls, grouped tool capsules & uniform row heights */
+html.dsh-pocket:not([data-ds-theme-source]) {
+    background-color:#151517;
+}
+html.dsh-pocket:has(form[action="/pocket-login"] input[name="token"]),
+html.dsh-pocket body:has(form[action="/pocket-login"] input[name="token"]) {
+    color-scheme:dark;
+    background:#151517;
+}
+html.dsh-pocket .card:has(form[action="/pocket-login"] input[name="token"]) {
+    box-sizing:border-box;
+    width:calc(100% - 40px);
+    max-width:344px;
+    padding:28px 22px;
+    text-align:start;
+    border:1px solid #adb8d243;
+    border-radius:26px;
+    background:linear-gradient(160deg,#292b33,#1c1e25 58%);
+    box-shadow:inset 0 1px 0 #ffffff25;
+}
+html.dsh-pocket .card:has(form[action="/pocket-login"] input[name="token"]) h1 {
+    margin:0 0 12px;
+    color:#ecf0f8;
+    font-size:20px;
+}
+html.dsh-pocket .card:has(form[action="/pocket-login"] input[name="token"]) p {
+    margin:0 0 16px;
+    color:#a0aabc;
+    font-size:14px;
+    line-height:1.5;
+}
+html.dsh-pocket .card:has(form[action="/pocket-login"]) .err {color:#ffaaa9}
+html.dsh-pocket .card:has(form[action="/pocket-login"]) .err:empty {display:none}
+html.dsh-pocket form[action="/pocket-login"] input[name="token"] {
+    min-height:48px;
+    border-color:#adb8d24a;
+    border-radius:14px;
+    background:#14161d;
+    color:#ecf0f8;
+    caret-color:#a6beff;
+}
+html.dsh-pocket form[action="/pocket-login"] .pin-toggle {
+    color:#b6c0d4;
+    border-radius:12px;
+}
+html.dsh-pocket form[action="/pocket-login"] .pin-toggle:hover {background:#ffffff0d}
+html.dsh-pocket form[action="/pocket-login"] .enter-button {
+    min-height:48px;
+    border:1px solid #a2b8ff91;
+    border-radius:999px;
+    background:linear-gradient(170deg,#5775e8,#405cc9);
+    box-shadow:inset 0 1px 0 #ffffff32;
+    font-weight:600;
+}
+
+html.dsh-pocket,
+html.dsh-pocket * {
+    -webkit-tap-highlight-color:transparent!important;
+}
+
+html.dsh-pocket,
+html.dsh-pocket * {
+    corner-shape:round!important;
+}
+
+/* 1.4.1 layout baseline */
+html.dsh-pocket [data-shell-bottom] {display:none!important}
+html.dsh-pocket.pocket-status [data-shell-bottom] {display:flex!important;flex-wrap:wrap;max-width:100%;box-sizing:border-box}
+html.dsh-pocket [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "]),
+html.dsh-pocket [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]),
+html.dsh-pocket [data-phase] header [data-conversation-header-corner] {display:none!important}
+html.dsh-pocket [data-phase] header :is([class$="_titleRow"],[class*="_titleRow "]) {padding-right:48px!important;min-height:32px!important}
+html.dsh-pocket [data-phase] header :is([class$="_titleCluster"],[class*="_titleCluster "]) {mask-image:none!important;margin:0!important;padding:0!important}
+html.dsh-pocket [data-phase] header :is([class$="_crumbCurrent"],[class*="_crumbCurrent "]):only-child {max-width:100%!important}
+
+/* Expanded Page Tools: Row 1 title (32px) + Row 2 grouped tool capsules (34px, >= 8px gaps) */
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_titleRow"],[class*="_titleRow "]) {
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    row-gap:8px!important;
+    column-gap:8px!important;
+    padding-left:32px!important;
+    padding-right:80px!important;
+    min-height:32px!important;
+    min-width:0!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_titleRow"],[class*="_titleRow "]):has([class$="_crumbs"],[class*="_crumbs "]) {
+    padding-left:0!important;
+    padding-right:0!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_titleCluster"],[class*="_titleCluster "]) {
+    display:contents!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_crumbs"],[class*="_crumbs "]) {
+    flex:0 0 100%!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    min-height:32px!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    padding:0 88px 0 32px!important;
+    margin:0!important;
+    overflow:hidden!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "]) {
+    position:static!important;
+    display:flex!important;
+    flex:0 1 auto!important;
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    gap:2px!important;
+    margin:0!important;
+    animation:dshGlassPop 220ms cubic-bezier(0.22,1,0.36,1) backwards!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "])>[data-slot="conversation.session.header.actions"] {
+    display:contents!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "])>:not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]),[data-radix-popper-content-wrapper],[data-floating-ui-portal]):not([data-slot="conversation.session.header.actions"]) {
+    position:static!important;
+    display:inline-flex!important;
+    flex:0 1 auto!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    align-self:center!important;
+    max-width:100%!important;
+    min-width:0!important;
+    gap:2px!important;
+    margin:0!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]) {
+    display:flex!important;
+    flex:0 1 auto!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    gap:2px!important;
+    margin:0!important;
+    min-width:0!important;
+    animation:dshGlassPop 220ms cubic-bezier(0.22,1,0.36,1) backwards!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header [data-conversation-header-corner] {
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    align-self:center!important;
+    gap:8px!important;
+    margin:0!important;
+    min-width:0!important;
+    animation:dshGlassPop 220ms cubic-bezier(0.22,1,0.36,1) backwards!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "])>*,
+html.dsh-pocket.pocket-tools [data-phase] header [data-conversation-header-corner]>* {
+    box-sizing:border-box!important;
+    flex:0 1 auto!important;
+    min-width:0!important;
+    align-items:center!important;
+    align-self:center!important;
+    gap:2px!important;
+    margin:0!important;
+}
+
+/* Liquid Glass Button Groups (Group 1: session actions; Group 2: utilities — one glass capsule, plain items inside) */
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "]):has(.cm-stat-header, [class*="_trigger"]),
+html.dsh-pocket.pocket-tools [data-mobile-nav="frame"]:not([data-mobile-nav-explorer="0"]) [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "]):has([data-mobile-nav="files"]),
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]):not(:empty) {
+    box-sizing:border-box!important;
+    min-height:34px!important;
+    padding:2px!important;
+    border-radius:999px!important;
+    background:linear-gradient(172deg,rgba(46,50,62,0.74) 0%,rgba(28,31,39,0.68) 100%)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(165%)!important;
+    backdrop-filter:blur(18px) saturate(165%)!important;
+    border:1px solid rgba(255,255,255,0.16)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 4px 14px rgba(0,0,0,0.28)!important;
+}
+
+/* Plain buttons inside glass groups (never nest glass inside glass) */
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "]) :is(button,[role="button"]):not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *),
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]) button:not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *),
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]) [data-dsh-bottom-toggle] {
+    position:relative!important;
+    top:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    left:auto!important;
+    flex:0 0 auto!important;
+    box-sizing:border-box!important;
+    align-items:center!important;
+    justify-content:center!important;
+    align-self:center!important;
+    margin:0!important;
+    min-width:28px!important;
+    min-height:28px!important;
+    height:28px!important;
+    border-radius:999px!important;
+    background:transparent!important;
+    border:1px solid transparent!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    transition:scale 150ms cubic-bezier(0.22,1,0.36,1),background-color 150ms ease,border-color 150ms ease!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "]) :is(button,[role="button"]):not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *):active,
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]) button:not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *):active,
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]) [data-dsh-bottom-toggle]:active {
+    scale:0.92!important;
+    background:rgba(255,255,255,0.14)!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerActions"],[class*="_headerActions "]) :is([aria-pressed="true"],[aria-expanded="true"],[data-active="true"]):not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *),
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]) :is([aria-pressed="true"],[aria-expanded="true"],[data-active="true"]):not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *),
+html.dsh-pocket.pocket-tools [data-phase] header :is([class$="_headerUtilities"],[class*="_headerUtilities "]) [data-dsh-bottom-toggle]:is([aria-pressed="true"],[data-active="true"]) {
+    background:rgba(88,124,248,0.28)!important;
+    border-color:rgba(164,194,255,0.34)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.22)!important;
+    color:#fff!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header .cm-stat-header {
+    display:inline-flex!important;
+    padding:0 11px!important;
+    font-size:12px!important;
+    font-weight:500!important;
+    color:rgb(232,238,248)!important;
+}
+html.dsh-pocket.pocket-tools [data-mobile-nav="frame"]:has([data-sidebar-opener]) [data-phase] header [data-mobile-nav="toggle"],
+html.dsh-pocket.pocket-tools [data-mobile-nav-explorer="0"] [data-phase] header [data-mobile-nav="files"],
+html.dsh-pocket.pocket-tools body[data-dsh-pocket-mobile-rightbar="off"] [data-phase] header [data-conversation-header-corner] {
+    display:none!important;
+}
+
+/* Status bar (hidden unless pocket-status enabled) */
+.pocket-turn-nav {
+    position:absolute;
+    right:3px;
+    width:28px;
+    z-index:3;
+    display:grid;
+    place-items:center end;
+    padding:6px 4px;
+    box-sizing:border-box;
+    touch-action:none;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+}
+.pocket-turn-nav[hidden], .pocket-turn-preview[hidden] {display:none}
+.pocket-turn-ticks {
+    display:flex;
+    height:100%;
+    flex-direction:column;
+    justify-content:space-around;
+    align-items:flex-end;
+    pointer-events:none;
+}
+.pocket-turn-ticks i {
+    display:block;
+    width:5px;
+    height:2px;
+    background:#68696e;
+    border-radius:2px;
+}
+.pocket-turn-ticks i[data-distance="2"] {width:8px}
+.pocket-turn-ticks i[data-distance="1"] {width:12px}
+.pocket-turn-ticks i[data-distance="0"] {width:18px;background:#babcc3}
+.pocket-turn-nav.dragging i[data-distance="0"] {background:#fff}
+.pocket-turn-preview {
+    position:absolute;
+    right:calc(100% + 5px);
+    top:50%;
+    transform:translateY(-50%);
+    width:min(268px,calc(100vw - 64px));
+    box-sizing:border-box;
+    padding:10px 13px;
+    border:1px solid #44454a;
+    border-radius:13px;
+    background:#292a2e;
+    color:#f2f2f4;
+    box-shadow:0 6px 18px #0005;
+    pointer-events:none;
+    text-align:start;
+}
+.pocket-turn-preview strong, .pocket-turn-preview span {
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    overflow-wrap:anywhere;
+    -webkit-line-clamp:1;
+    font-size:14px;
+    line-height:1.5;
+}
+.pocket-turn-preview span {
+    -webkit-line-clamp:2;
+    margin-top:3px;
+    color:#bdc0c7;
+    font-size:12px;
+}
+.pocket-turn-preview span:empty {display:none}
+/* The conversation body contains both the scrollport and the anchored composer. */
+html.dsh-pocket [data-phase="active"] [class$="_scrollBody"][data-pocket-composer-scroll] {
+    position:static!important;
+    min-height:0;
+    margin-bottom:var(--pocket-composer-height)!important;
+}
+html.dsh-pocket [data-phase="active"] [data-pocket-composer-scroll] > [class$="_composerSeat"] {
+    position:absolute!important;
+    inset:auto 0 0!important;
+    margin:0!important;
+}
+html.dsh-pocket.pocket-status [data-shell-bottom]>* {min-width:0!important;flex-wrap:wrap!important}
+html.dsh-pocket [data-composer-dock] {display:none!important}
+html.dsh-pocket.pocket-status [data-composer-dock] {
+    display:grid!important;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));
+    grid-auto-flow:row dense;
+    align-items:center;
+    gap:0 8px!important;
+    min-width:0;
+    box-sizing:border-box;
+    text-align:start;
+}
+html.dsh-pocket.pocket-status [data-composer-dock] > [data-slot] {display:contents}
+html.dsh-pocket.pocket-status [data-composer-dock] :is([data-composer-stat],.dsh-handoff-root,.cm-dp),
+html.dsh-pocket.pocket-status [data-composer-dock] > :not([data-slot]) {
+    min-width:0!important;
+    max-width:100%!important;
+    justify-self:start;
+    margin-inline:0!important;
+}
+html.dsh-pocket.pocket-status [data-composer-dock] .cm-dp {
+    grid-column:1 / -1;
+    width:100%;
+    border-bottom:1px solid rgba(255,255,255,.09);
+    border-radius:0;
+    justify-content:flex-start;
+    text-align:start;
+}
+html.dsh-pocket.pocket-status [data-composer-dock] .dsh-handoff-root,
+html.dsh-pocket.pocket-status [data-composer-dock] > :not([data-slot]) {
+    order:1;
+}
+html.dsh-pocket.pocket-status [data-composer-dock] > :not([data-slot]) {
+    justify-self:end;
+}
+html.dsh-pocket.pocket-status [data-composer-stat] > button,
+html.dsh-pocket.pocket-status [data-composer-dock] :is(.cm-dp,.dsh-handoff-bar) {
+    max-width:100%!important;
+    height:auto!important;
+    min-height:23px;
+    box-sizing:border-box;
+    padding:2px 0!important;
+}
+html.dsh-pocket.pocket-status [data-composer-stat] [class$="_label"],
+html.dsh-pocket.pocket-status [data-composer-dock] :is(.cm-dl,.dsh-handoff-title) {
+    display:block!important;
+    white-space:normal!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    overflow-wrap:anywhere;
+    min-width:0;
+    font-size:11px!important;
+    line-height:1.4!important;
+    text-align:start;
+    text-wrap:pretty;
+    font-variant-numeric:tabular-nums;
+}
+html.dsh-pocket.pocket-status [data-shell-bottom]:empty,
+html.dsh-pocket.pocket-status [data-shell-bottom]:has(> [data-slot]:only-child:empty) {display:none!important}
+
+/* Top-bar fixed orbs: uniform 32x32 circles with 8px gap from native ⋮ orb (right: 12px) */
+html.dsh-pocket :is([aria-label="dsh-region 源管理"],[title="dsh-region 源管理"]),
+html.dsh-pocket .dshr-fallback-host {display:none!important}
+html.dsh-pocket.pocket-tools :is([aria-label="dsh-region 源管理"],[title="dsh-region 源管理"]) {display:inline-flex!important}
+html.dsh-pocket.pocket-tools .dshr-fallback-host {
+    display:inline-flex!important;
+    align-items:center!important;
+    position:fixed!important;
+    top:9px!important;
+    right:52px!important;
+    left:auto!important;
+    width:32px!important;
+    height:32px!important;
+    z-index:14!important;
+}
+html.dsh-pocket.pocket-tools .dshr-fallback-host .dshr-entry {
+    margin:0!important;
+}
+html.dsh-pocket.pocket-tools .dshr-fallback-host .dshr-entry .dshr-dot {
+    top:5px!important;
+    right:5px!important;
+}
+
+/* Top-left dock fallback on hero: 32x32 circle, 8px right of sidebar orb */
+html.dsh-pocket [data-dsh-dock-fallback] {display:none!important}
+html.dsh-pocket.pocket-tools [data-phase="hero"] [data-dsh-dock-fallback] {
+    display:inline-flex!important;
+    position:fixed!important;
+    top:9px!important;
+    left:52px!important;
+    z-index:15!important;
+    animation:dshGlassPop 220ms cubic-bezier(0.22,1,0.36,1) backwards!important;
+}
+
+/* Symmetrical top-left glass orb matching the native top-right menu orb */
+html.dsh-pocket [data-shell-leading] {
+    top:9px!important;
+    left:12px!important;
+    width:32px!important;
+    height:32px!important;
+    z-index:15!important;
+}
+
+/* Standalone circular Liquid Glass control orbs (32px on Row 1, 34px on Row 2 trailing corner) */
+html.dsh-pocket [data-shell-leading] [data-sidebar-opener],
+html.dsh-pocket [data-dsh-dock-fallback] [data-dsh-bottom-toggle],
+html.dsh-pocket.pocket-tools :is([aria-label="dsh-region 源管理"],[title="dsh-region 源管理"]),
+html.dsh-pocket.pocket-tools [data-phase] header [data-conversation-header-corner] :is(button,[role="button"]):not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *),
+html.dsh-pocket.pocket-tools [data-phase] header [class$="_viewsMore"] {
+    position:relative!important;
+    top:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    left:auto!important;
+    z-index:1!important;
+    box-sizing:border-box!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    align-self:center!important;
+    padding:0!important;
+    margin:0!important;
+    width:32px!important;
+    height:32px!important;
+    min-width:32px!important;
+    min-height:32px!important;
+    border-radius:999px!important;
+    background:linear-gradient(168deg,rgba(46,50,62,0.72) 0%,rgba(28,31,39,0.68) 100%)!important;
+    -webkit-backdrop-filter:blur(20px) saturate(165%)!important;
+    backdrop-filter:blur(20px) saturate(165%)!important;
+    border:1px solid rgba(255,255,255,0.20)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.24),0 4px 14px rgba(0,0,0,0.3)!important;
+    transition:scale 160ms cubic-bezier(0.22,1,0.36,1),background-color 160ms ease,border-color 160ms ease!important;
+}
+html.dsh-pocket.pocket-tools [data-phase="hero"] header [data-conversation-header-corner] {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    position:fixed!important;
+    top:9px!important;
+    right:52px!important;
+    left:auto!important;
+    width:32px!important;
+    height:32px!important;
+    margin:0!important;
+    padding:0!important;
+    z-index:14!important;
+}
+html.dsh-pocket.pocket-tools:has(.dshr-fallback-host .dshr-entry) [data-phase="hero"] header [data-conversation-header-corner] {
+    right:92px!important;
+}
+html.dsh-pocket.pocket-tools:has([data-rightbar-collapsed="false"]) [data-phase="hero"] header [data-conversation-header-corner] {
+    display:none!important;
+}
+html.dsh-pocket.pocket-tools [data-phase] header :has([class$="_crumbs"],[class*="_crumbs "]) [data-conversation-header-corner] :is(button,[role="button"]):not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *) {
+    width:34px!important;
+    height:34px!important;
+    min-width:34px!important;
+    min-height:34px!important;
+}
+html.dsh-pocket [data-shell-leading] [data-sidebar-opener]:active,
+html.dsh-pocket [data-dsh-dock-fallback] [data-dsh-bottom-toggle]:active,
+html.dsh-pocket.pocket-tools :is([aria-label="dsh-region 源管理"],[title="dsh-region 源管理"]):active,
+html.dsh-pocket.pocket-tools [data-phase] header [data-conversation-header-corner] :is(button,[role="button"]):not(:is([role="dialog"],[aria-modal="true"],[role="menu"],[role="listbox"],[data-popover],[data-submenu]) *):active,
+html.dsh-pocket.pocket-tools [data-phase] header [class$="_viewsMore"]:active {
+    scale:0.9!important;
+    background:rgba(58,63,76,0.82)!important;
+    border-color:rgba(255,255,255,0.3)!important;
+}
+
+/* Segmented GlassTabs for conversation view tabs (对话 / 轨迹) */
+html.dsh-pocket [data-phase] header :is([class$="_tabs"],[class*="_tabs "]) {
+    align-items:center!important;
+    gap:8px!important;
+    margin-top:8px!important;
+    padding:0 0 8px 0!important;
+}
+html.dsh-pocket [data-phase] header [data-conversation-tabs] {
+    display:inline-flex!important;
+    align-items:center!important;
+    flex-wrap:nowrap!important;
+    box-sizing:border-box!important;
+    height:34px!important;
+    min-height:34px!important;
+    padding:3px!important;
+    gap:2px!important;
+    border-radius:999px!important;
+    background:rgba(255,255,255,0.055)!important;
+    border:1px solid rgba(255,255,255,0.10)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)!important;
+}
+html.dsh-pocket [data-phase] header [data-conversation-tabs] [role="tab"] {
+    margin:0!important;
+    min-height:26px!important;
+    height:26px!important;
+    padding:0 13px!important;
+    border-radius:999px!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    font-size:12.5px!important;
+    line-height:1!important;
+    color:rgba(202,210,224,0.74)!important;
+    transition:scale 150ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease,color 180ms ease!important;
+}
+html.dsh-pocket [data-phase] header [data-conversation-tabs] [role="tab"]::after {
+    display:none!important;
+}
+html.dsh-pocket [data-phase] header [data-conversation-tabs] [role="tab"]:active {
+    scale:0.94!important;
+}
+html.dsh-pocket [data-phase] header [data-conversation-tabs] [role="tab"][aria-selected="true"] {
+    color:#fff!important;
+    background:linear-gradient(176deg,rgba(255,255,255,0.20) 0%,rgba(255,255,255,0.09) 100%)!important;
+    border:1px solid rgba(255,255,255,0.19)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 2px 8px rgba(0,0,0,0.26)!important;
+}
+html.dsh-pocket [data-phase] header :is([class$="_viewsMoreAnchor"],[class*="_viewsMoreAnchor "]) {
+    display:inline-flex!important;
+    align-items:center!important;
+    height:34px!important;
+}
+html.dsh-pocket:not(.pocket-tools) [data-phase] header :is([class$="_viewsMore"],[class*="_viewsMore "]) {
+    margin-top:0!important;
+    width:32px!important;
+    height:32px!important;
+    border-radius:999px!important;
+    background:rgba(255,255,255,0.06)!important;
+    border:1px solid rgba(255,255,255,0.10)!important;
+}
+
+/* Uniform glass pills for sidebar workspace header actions */
+html.dsh-pocket [data-shortcut-modal="sidebar"] [class$="_logoRow"] > [class*="_brand"] {
+    transform:translateY(-11px);
+}
+html.dsh-pocket [data-shortcut-modal="sidebar"] [class$="_logoRow"] {
+    margin-bottom:-11px!important;
+}
+html.dsh-pocket [data-sidebar-workspace-header] button {
+    box-sizing:border-box!important;
+    border-radius:999px!important;
+    background:rgba(255,255,255,0.07)!important;
+    border:1px solid rgba(255,255,255,0.12)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.14)!important;
+    transition:scale 150ms cubic-bezier(0.22,1,0.36,1),background-color 150ms ease!important;
+}
+html.dsh-pocket [data-sidebar-workspace-header] button:active {
+    scale:0.9!important;
+    background:rgba(255,255,255,0.16)!important;
+}
+
+/* Plain restrained active header surface (glass stays on the controls above it) */
+html.dsh-pocket [data-phase="active"] :is([class$="_header"],[class*="_header "]) {
+    background:rgba(21,21,23,0.88)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(140%)!important;
+    backdrop-filter:blur(14px) saturate(140%)!important;
+    border-bottom:1px solid rgba(255,255,255,0.08)!important;
+}
+
+/* New-conversation bottom whale canvas transparency (40% opacity, smooth fade) */
+html.dsh-pocket [data-home-whale] {
+    opacity:0.40!important;
+    transition:opacity 450ms cubic-bezier(0.22,1,0.36,1)!important;
+}
+
+/* Clean restrained composer panel (controls inside carry the glass) */
+html.dsh-pocket [data-composer-card] {
+    background:rgba(28,30,37,0.92)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    border:1px solid rgba(255,255,255,0.12)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.10),0 10px 28px rgba(0,0,0,0.36)!important;
+    transition:border-color 220ms ease,background-color 220ms ease,box-shadow 240ms ease!important;
+}
+html.dsh-pocket :is([class$="_cardWorkspaceTrigger"],[class*="_cardWorkspaceTrigger "])::after {
+    display:none!important;
+}
+html.dsh-pocket [data-composer-card]:focus-within {
+    background:rgba(32,35,43,0.96)!important;
+    border-color:rgba(255,255,255,0.22)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.14),0 14px 36px rgba(0,0,0,0.44)!important;
+}
+
+/* Liquid Glass capsule controls: Hero pills, composer triggers, primary send orb */
+html.dsh-pocket :is([class$="_previewBadge"],[class*="_previewBadge "]),
+html.dsh-pocket :is([class$="_workspace"],[class*="_workspace "]),
+html.dsh-pocket :is([class$="_seat"],[class*="_seat "]),
+html.dsh-pocket :is([class$="_add"],[class*="_add "]),
+html.dsh-pocket :is([class$="_trigger"],[class*="_trigger "]) {
+    border-radius:999px!important;
+    background:linear-gradient(172deg,rgba(255,255,255,0.11) 0%,rgba(255,255,255,0.06) 100%)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(150%)!important;
+    backdrop-filter:blur(14px) saturate(150%)!important;
+    border:1px solid rgba(255,255,255,0.14)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.18)!important;
+    transition:scale 180ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease,border-color 180ms ease!important;
+}
+html.dsh-pocket :is([class$="_workspace"],[class*="_workspace "]):active,
+html.dsh-pocket :is([class$="_seat"],[class*="_seat "]):active,
+html.dsh-pocket :is([class$="_add"],[class*="_add "]):active,
+html.dsh-pocket :is([class$="_trigger"],[class*="_trigger "]):active {
+    scale:0.93!important;
+    background:rgba(255,255,255,0.17)!important;
+}
+html.dsh-pocket :is([class$="_primary"],[class*="_primary "]) {
+    border-radius:999px!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.36),0 4px 14px rgba(88,124,248,0.32)!important;
+    transition:scale 180ms cubic-bezier(0.22,1,0.36,1),opacity 180ms ease,box-shadow 180ms ease!important;
+}
+html.dsh-pocket :is([class$="_primary"],[class*="_primary "]):active {
+    scale:0.9!important;
+}
+
+/* Slide-out left sidebar drawer: clean plain panel surface (controls & active items carry glass) */
+html.dsh-pocket :is([class$="_sidebarCol"],[class*="_sidebarCol "]) {
+    background:transparent!important;
+    transition:transform 320ms cubic-bezier(0.22,1,0.36,1)!important;
+}
+html.dsh-pocket [data-shortcut-modal="sidebar"] {
+    background:rgb(21,21,23)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+    backdrop-filter:blur(18px) saturate(140%)!important;
+    border-right:1px solid rgba(255,255,255,0.11)!important;
+    box-shadow:12px 0 40px rgba(0,0,0,0.48)!important;
+}
+html.dsh-pocket [data-shortcut-modal="sidebar"] [data-sidebar-toggle],
+html.dsh-pocket :is([class$="_sidebarCol"],[class*="_sidebarCol "]) [data-sidebar-toggle] {
+    display:none!important;
+}
+html.dsh-pocket [data-sidebar-mask] {
+    background:rgba(10,12,16,0.46)!important;
+    -webkit-backdrop-filter:blur(6px)!important;
+    backdrop-filter:blur(6px)!important;
+    pointer-events:auto!important;
+    transition:opacity 280ms cubic-bezier(0.22,1,0.36,1)!important;
+}
+html.dsh-pocket :is([class$="_newSession"],[class*="_newSession "]) {
+    border-radius:999px!important;
+    background:linear-gradient(172deg,rgba(255,255,255,0.12) 0%,rgba(255,255,255,0.06) 100%)!important;
+    border:1px solid rgba(255,255,255,0.16)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 4px 14px rgba(0,0,0,0.22)!important;
+    transition:scale 180ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease!important;
+}
+html.dsh-pocket :is([class$="_projectRow"],[class*="_projectRow "])[aria-selected="true"],
+html.dsh-pocket :is([class$="_panelRow"],[class*="_panelRow "])[aria-current],
+html.dsh-pocket [data-shortcut-modal="sidebar"] [data-selected="true"] {
+    background:rgba(255,255,255,0.09)!important;
+    border:1px solid rgba(255,255,255,0.13)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.16)!important;
+}
+html.dsh-pocket :is([class$="_newSession"],[class*="_newSession "]):active,
+html.dsh-pocket :is([class$="_projectRow"],[class*="_projectRow "]):active,
+html.dsh-pocket :is([class$="_panelRow"],[class*="_panelRow "]):active {
+    scale:0.97!important;
+}
+/* Touch selection must not flash a focus outline around the conversation row. */
+html.dsh-pocket [data-shortcut-modal="sidebar"] :is([class$="_sessionRow"],[class*="_sessionRow "]):is(:focus,:focus-visible) {
+    outline:none!important;
+}
+
+/* Bottom panel & right split pane: clean plain surface with capsule glass controls */
+html.dsh-pocket [data-dsh-panel]:not([class*="_bottomPanelHidden"]),
+html.dsh-pocket [data-rightbar-collapsed="false"] [data-dockkit-empty],
+html.dsh-pocket [data-rightbar-collapsed="false"] [data-dockkit-pane] {
+    background:rgba(22,24,30,0.95)!important;
+    -webkit-backdrop-filter:blur(16px) saturate(140%)!important;
+    backdrop-filter:blur(16px) saturate(140%)!important;
+    border-top:1px solid rgba(255,255,255,0.13)!important;
+    box-shadow:0 -10px 32px rgba(0,0,0,0.44)!important;
+    transition:transform 300ms cubic-bezier(0.22,1,0.36,1),opacity 240ms ease!important;
+}
+html.dsh-pocket :is([class$="_tabBar"],[class*="_tabBar "]),
+html.dsh-pocket [data-dockkit-strip] {
+    background:rgba(255,255,255,0.04)!important;
+    border-bottom:1px solid rgba(255,255,255,0.08)!important;
+}
+html.dsh-pocket :is([class$="_tabHostHeader"],[class*="_tabHostHeader "]) {
+    min-height:40px!important;
+    height:auto!important;
+}
+html.dsh-pocket [data-dockkit-strip] {
+    min-height:40px!important;
+    height:auto!important;
+    padding:5px 52px 5px 0!important;
+    align-items:center!important;
+    box-sizing:border-box!important;
+}
+
+/* The native menu is 32dp tall, with its centre 25dp below the WebView edge. */
+html.dsh-pocket.pocket-tools [data-dockkit-strip]:has([data-sidebar-right-toggle]) {
+    min-height:50px!important;
+    padding:9px 52px 9px 12px!important;
+    gap:8px!important;
+}
+html.dsh-pocket.pocket-tools [data-dockkit-strip] :is([data-dockkit-add-tab],[data-dockkit-split-button],[data-sidebar-right-mode],[data-sidebar-right-toggle]) {
+    box-sizing:border-box!important;
+    flex:0 0 32px!important;
+    width:32px!important;
+    height:32px!important;
+    display:inline-grid!important;
+    place-items:center!important;
+    padding:0!important;
+}
+html.dsh-pocket [data-dockkit-pane] :is([class$="_guide"],[class*="_guide "]),
+html.dsh-pocket :is([class$="_guide"],[class*="_guide "]) {
+    height:auto!important;
+    min-height:100%!important;
+    justify-content:flex-start!important;
+    padding:16px 16px 24px!important;
+}
+html.dsh-pocket [data-dockkit-pane] [data-sidebar-right-guide] {
+    box-sizing:border-box;
+    flex:1 1 0%;
+    min-height:0!important;
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+    gap:12px;
+    padding:10px 16px 16px!important;
+}
+html.dsh-pocket [data-sidebar-right-guide] > [class$="_hero"] {display:none!important}
+html.dsh-pocket [data-sidebar-right-guide] > [class$="_entryCell"] {flex:none}
+
+html.dsh-pocket [data-dockkit-pane]:has([data-sidebar-right-guide]) {
+    --pocket-guide-surface:#151517;
+}
+html.dsh-pocket [data-dockkit-pane]:has([data-sidebar-right-guide]) [data-dockkit-strip] [data-sidebar-right-mode] {
+    display:none!important;
+}
+html.dsh-pocket [data-dockkit-pane]:has([data-sidebar-right-guide]) :is([data-dockkit-strip],[class*="_tabHostHeader_"]),
+html.dsh-pocket [data-dockkit-pane] [data-sidebar-right-guide] {
+    background:var(--pocket-guide-surface)!important;
+    border-bottom-color:transparent!important;
+}
+html.dsh-pocket [data-sidebar-right-guide-entry] :is([class$="_trigger"],[class*="_trigger "]) {
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+}
+/* This inline menu wraps the terminal chevron; only its popup needs a surface. */
+html.dsh-pocket [data-sidebar-right-guide-entry="terminal"] [class$="_titleRow"] > [class$="_menu"],
+html.dsh-pocket [data-sidebar-right-guide-entry="terminal"] [class$="_menu"] > button[class$="_trigger"] {
+    border-color:transparent!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+}
+html.dsh-pocket [data-dockkit-add-tab],
+html.dsh-pocket [data-dockkit-split-button],
+html.dsh-pocket [data-sidebar-right-mode],
+html.dsh-pocket [data-sidebar-right-toggle],
+html.dsh-pocket :is([class$="_tabBarPlus"],[class*="_tabBarPlus "]),
+html.dsh-pocket :is([class$="_bottomClose"],[class*="_bottomClose "]) {
+    border-radius:999px!important;
+    background:rgba(255,255,255,0.09)!important;
+    border:1px solid rgba(255,255,255,0.15)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.18)!important;
+    transition:scale 160ms cubic-bezier(0.22,1,0.36,1),background-color 160ms ease!important;
+}
+html.dsh-pocket [data-dockkit-add-tab]:active,
+html.dsh-pocket [data-dockkit-split-button]:active,
+html.dsh-pocket [data-sidebar-right-mode]:active,
+html.dsh-pocket [data-sidebar-right-toggle]:active,
+html.dsh-pocket :is([class$="_tabBarPlus"],[class*="_tabBarPlus "]):active,
+html.dsh-pocket :is([class$="_bottomClose"],[class*="_bottomClose "]):active {
+    scale:0.9!important;
+    background:rgba(255,255,255,0.18)!important;
+}
+html.dsh-pocket :is([class$="_paneCard"],[class*="_paneCard "]) {
+    background:rgba(255,255,255,0.05)!important;
+    border:1px solid rgba(255,255,255,0.11)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 6px 18px rgba(0,0,0,0.22)!important;
+    transition:scale 180ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease!important;
+}
+html.dsh-pocket :is([class$="_paneCard"],[class*="_paneCard "]):active {
+    scale:0.97!important;
+    background:rgba(255,255,255,0.11)!important;
+}
+html.dsh-pocket.pocket-status [data-composer-dock] {
+    margin:2px 0 0!important;
+    padding:2px 6px 3px!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+html.dsh-pocket.pocket-status [data-composer-dock] .cm-dl {
+    color:#aaaeb8;
+}
+.pocket-cost-fields {display:none}
+html.dsh-pocket.pocket-status [data-composer-dock] .cm-dl:has(+ .pocket-cost-fields) {
+    display:none!important;
+}
+html.dsh-pocket.pocket-status .pocket-cost-fields {
+    display:flex;
+    flex-wrap:wrap;
+    gap:2px 10px;
+    min-width:0;
+    font-size:11px;
+    line-height:1.5;
+    color:#afb3bd;
+    font-variant-numeric:tabular-nums;
+}
+.pocket-cost-fields > span {max-width:100%; overflow-wrap:anywhere}
+html.dsh-pocket.pocket-status [data-shell-bottom] {
+    margin-top:6px!important;
+    padding:6px 12px!important;
+    background:rgba(30,32,39,0.78)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+    backdrop-filter:blur(18px) saturate(155%)!important;
+    border:1px solid rgba(255,255,255,0.13)!important;
+    border-radius:16px!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.16)!important;
+    animation:dshGlassPop 240ms cubic-bezier(0.22,1,0.36,1) backwards!important;
+}
+
+/* Floating portal wrappers & 1st-level menus, popovers, dropdowns, dialogs (above sidebar z=1200) */
+html.dsh-pocket [role="menu"][data-pocket-terminal-menu] {
+    --pocket-terminal-width:min(9rem,calc(100vw - 16px));
+    box-sizing:border-box;
+    width:var(--pocket-terminal-width)!important;
+    right:auto!important;
+    left:clamp(8px,calc(anchor(right) + 6px),calc(100vw - var(--pocket-terminal-width) - 8px))!important;
+    z-index:1500!important;
+    background:#292b32!important;
+    border:1px solid #44464f!important;
+    box-shadow:0 4px 12px #0004!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    animation:pocketTerminalFade 90ms ease-out!important;
+}
+@keyframes pocketTerminalFade { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) {
+    html.dsh-pocket [role="menu"][data-pocket-terminal-menu] { animation:none!important; }
+}
+html.dsh-pocket [data-radix-popper-content-wrapper],
+html.dsh-pocket [data-floating-ui-portal] {
+    z-index:1500!important;
+}
+html.dsh-pocket :is(
+    [role="menu"],
+    [role="listbox"],
+    [role="tooltip"],
+    [role="dialog"]:not([data-shortcut-modal="sidebar"]),
+    [aria-modal="true"]:not([data-shortcut-modal="sidebar"]),
+    [data-menu],
+    [data-popover],
+    [data-submenu],
+    [data-radix-popper-content-wrapper]>*:not([aria-hidden="true"]):not(:has([role="menu"],[role="listbox"],[role="tooltip"],[role="dialog"],[data-popover],[data-menu],[class$="_popover"],[class$="_popoverCard"],[class$="_menu"],[class$="_menuPanel"],[class$="_dropdown"],[class$="_modal"],[class$="_sheet"],[class$="_flyout"])),
+    [data-floating-ui-portal]>*:not([aria-hidden="true"]):not([data-floating-ui-focus-guard]):not([class*="backdrop" i]):not([class*="overlay" i]):not([class*="mask" i]):not(:has([role="menu"],[role="listbox"],[role="tooltip"],[role="dialog"],[data-popover],[data-menu],[class$="_popover"],[class$="_popoverCard"],[class$="_menu"],[class$="_menuPanel"],[class$="_dropdown"],[class$="_modal"],[class$="_sheet"],[class$="_flyout"])),
+    [class$="_menu"],[class*="_menu "],
+    [class$="_menuPanel"],[class*="_menuPanel "],
+    [class$="_popover"],[class*="_popover "],
+    [class$="_popoverCard"],[class*="_popoverCard "],
+    [class$="_popoverPanel"],[class*="_popoverPanel "],
+    [class$="_tooltip"],[class*="_tooltip "],
+    [class$="_tooltipCard"],[class*="_tooltipCard "],
+    [class$="_dropdown"],[class*="_dropdown "],
+    [class$="_contextMenu"],[class*="_contextMenu "],
+    [class$="_panelMenu"],[class*="_panelMenu "],
+    [class$="_modal"],[class*="_modal "],
+    [class$="_sheet"],[class*="_sheet "],
+    [class$="_flyout"],[class*="_flyout "]
+):not([aria-hidden="true"],[data-pocket-terminal-menu]):not([data-sidebar-right-guide-entry="terminal"] [class$="_menu"]:has(> button[class$="_trigger"])) {
+    z-index:1500!important;
+    max-width:calc(100vw - 16px)!important;
+    box-sizing:border-box!important;
+    background:linear-gradient(168deg,rgba(40,43,53,0.90) 0%,rgba(24,26,33,0.88) 100%)!important;
+    -webkit-backdrop-filter:blur(28px) saturate(180%)!important;
+    backdrop-filter:blur(28px) saturate(180%)!important;
+    border:1px solid rgba(255,255,255,0.17)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),inset 0 -1px 0 rgba(255,255,255,0.04),0 16px 42px rgba(0,0,0,0.48)!important;
+    animation:dshGlassPop 210ms cubic-bezier(0.22,1,0.36,1) backwards!important;
+}
+
+/* Overlay layer (confirm cards, sheets, dialogs) must outrank the sidebar column.
+   The sidebar column uses z-index 1200, but the overlay layer that hosts confirm
+   cards sits at z=20 and is NOT a child of it, so a card's own z=1500 could not
+   escape its parent's stacking context: the sidebar painted over the confirm box. */
+html.dsh-pocket :is(
+    [class$="_overlayLayer"],
+    [class*="_overlayLayer "]
+):has(:is([role="alertdialog"],[role="dialog"]:not([data-shortcut-modal="sidebar"]),[aria-modal="true"]:not([data-shortcut-modal="sidebar"]))) {
+    z-index:1300!important;
+}
+
+/* Dialogs/modals/sheets keep the glass skin; their own entrance animation is left alone. */
+html.dsh-pocket :is(
+    [role="dialog"]:not([data-shortcut-modal="sidebar"]),
+    [aria-modal="true"]:not([data-shortcut-modal="sidebar"]),
+    [class$="_modal"],[class*="_modal "],
+    [class$="_sheet"],[class*="_sheet "]
+):not([aria-hidden="true"]) {
+    border-radius:20px!important;
+}
+
+/* Keep modal close buttons clear of the top-right floating menu orb */
+html.dsh-pocket [data-shortcut-modal="settings"] button[aria-label="关闭"],
+html.dsh-pocket [data-shortcut-modal="settings"] button[title="关闭"],
+html.dsh-pocket [data-shortcut-modal="settings"] button[class$="_close"] {
+    margin-right:0!important;
+}
+html.dsh-pocket :is(
+    [role="dialog"]:not([data-shortcut-modal="sidebar"]),
+    [aria-modal="true"]:not([data-shortcut-modal="sidebar"]),
+    [class$="_modal"],[class*="_modal "],
+    [class$="_sheet"],[class*="_sheet "]
+) :is(
+    button[aria-label*="关闭" i],
+    button[title*="关闭" i],
+    button[aria-label*="close" i],
+    button[title*="close" i],
+    button:has([data-slot$=".close"]),
+    :is([class$="_header"],[class*="_header "]) :is(button[class$="_close"],button[class*="_close "]),
+    button[class$="_modalClose"],button[class*="_modalClose "],
+    button[class$="_lightboxClose"],button[class*="_lightboxClose "],
+    button.lc-modal-close
+),
+html.dsh-pocket :is(
+    [role="dialog"]:not([data-shortcut-modal="sidebar"]),
+    [aria-modal="true"]:not([data-shortcut-modal="sidebar"]),
+    [class$="_modal"],[class*="_modal "],
+    [class$="_sheet"],[class*="_sheet "]
+)>:is(button[class$="_close"],button[class*="_close "],button[class^="_close_"]) {
+    margin-right:46px!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_header"] button:last-child {
+    transform:translateX(56px);
+}
+
+/* Settings controls share the glass rim while keeping their original sizes and layout. */
+html.dsh-pocket [data-shortcut-modal="settings"] :is(
+    button, select, a[href]:not([class$="_accountInfo"]), [role="button"], [role="tab"], [role="switch"],
+    input[type="button"], input[type="submit"], input[type="reset"]
+) {
+    --settings-glass-top:rgba(255,255,255,.12);
+    --settings-glass-bottom:rgba(255,255,255,.035);
+    --settings-glass-rim:rgba(220,228,255,.18);
+    box-sizing:border-box;
+    border-radius:999px!important;
+    border:1px solid var(--settings-glass-rim)!important;
+    background:linear-gradient(170deg,var(--settings-glass-top),var(--settings-glass-bottom))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px #0003!important;
+    color:inherit!important;
+    transition:background 150ms ease,border-color 150ms ease,scale 150ms ease;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] :is(
+    button, select, [role="button"], [role="tab"], [role="switch"]
+):is([aria-current]:not([aria-current="false"]),[aria-selected="true"],[aria-pressed="true"],
+    [aria-expanded="true"],[aria-checked="true"],[data-state="checked"],[data-state="active"],
+    [data-active="true"],[data-selected="true"],[class$="_active"],[class*="_active "],
+    [class$="_selected"],[class*="_selected "]) {
+    --settings-glass-top:rgba(145,175,255,.37);
+    --settings-glass-bottom:rgba(98,128,218,.16);
+    --settings-glass-rim:rgba(181,202,255,.46);
+    color:#f2f6ff!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] a[href][aria-label="充值"],
+html.dsh-pocket [data-shortcut-modal="settings"] a[href][class*="_primary"] {
+    --settings-glass-top:rgba(145,175,255,.37);
+    --settings-glass-bottom:rgba(98,128,218,.16);
+    --settings-glass-rim:rgba(181,202,255,.46);
+    color:#f2f6ff!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] :is(button,a[href],[role="button"],[role="tab"],[role="switch"]):active:not(:disabled,[aria-disabled="true"]) {
+    scale:.97;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] :is(button,select,a[href],[role="button"],[role="tab"],[role="switch"]):focus-visible {
+    outline:2px solid #a6c4ff;
+    outline-offset:-2px;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] :is(button,select,[role="button"],[role="tab"],[role="switch"]):is(:disabled,[aria-disabled="true"]) {
+    opacity:.48;
+}
+@media (prefers-reduced-motion:reduce) {
+    html.dsh-pocket [data-shortcut-modal="settings"] :is(button,select,a[href],[role="button"],[role="tab"],[role="switch"]) {
+        transition:none!important;
+        scale:none!important;
+    }
+}
+
+/* Account information is a compact external link within the profile card. */
+html.dsh-pocket [data-shortcut-modal="settings"] a[class$="_accountInfo"] {
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    flex:0 0 auto;
+    min-height:34px;
+    padding:0 10px;
+    border:1px solid #b9caff29;
+    border-radius:10px;
+    background:linear-gradient(165deg,#b3c9ff1c,#b3c9ff08);
+    color:#d3dfff;
+    font-size:12px;
+    white-space:nowrap;
+    text-decoration:none;
+}
+
+/* Use one surface for each plugin or preset, with the content button inside it. */
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_cards"] {
+    gap:8px!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_cards"] > :has(> :is([class$="_cardContent"],[class$="_cardMain"])) {
+    border:1px solid #aebcff24!important;
+    border-radius:14px!important;
+    background:linear-gradient(155deg,#2c303b,#242731)!important;
+    box-shadow:inset 0 1px 0 #ffffff0a!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_cards"] > * > button:is([class$="_cardContent"],[class$="_cardMain"]) {
+    display:block;
+    width:100%;
+    padding:12px 13px!important;
+    border:0!important;
+    border-radius:13px!important;
+    background:none!important;
+    box-shadow:none!important;
+    text-align:start;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_cards"] > * > button[class$="_cardContent"][aria-expanded="true"] {
+    background:#a5b6ff12!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_catalog"] input[aria-label] {
+    min-height:38px;
+    border-radius:11px!important;
+    background:#14161c75!important;
+    border-color:#aebcff30!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_section"]:has([class$="_catalog"]) button[class$="_tab"],
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_catalog"] button[class$="_groupToggle"] {
+    padding-inline:10px!important;
+    border-color:transparent!important;
+    border-radius:8px!important;
+    background:#ffffff08!important;
+    box-shadow:none!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_catalog"] button[class$="_switcher"] {
+    border-radius:10px!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_cards"] > :is([class$="_cardActive"],[class*="_cardActive "]):has(> button[class$="_cardMain"]) {
+    border-color:#87a7f678!important;
+    background:linear-gradient(155deg,#353f58,#262d3d)!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_cards"] > * > button[class$="_cardMain"]:disabled {
+    opacity:1;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_cardFoot"] {
+    padding:5px 12px 8px!important;
+    border-top:1px solid #b0bfff19!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_cardFoot"] button {
+    min-height:30px!important;
+    border-radius:8px!important;
+    border-color:transparent!important;
+    background:#ffffff09!important;
+    box-shadow:none!important;
+}
+
+/* Plugin market settings use a single panel with clearly separated rows. */
+html.dsh-pocket [data-shortcut-modal="settings"] [class*="_setCard"] {
+    border:1px solid #aebcff24!important;
+    border-radius:14px!important;
+    background:linear-gradient(155deg,#2c303b,#242731)!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"][role="dialog"] [class*="_setCard"] button:is([class$="_setHeader"],[class$="_setAdvancedHead"]) {
+    padding:13px!important;
+    border:0!important;
+    border-radius:12px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    text-align:start;
+}
+html.dsh-pocket [data-shortcut-modal="settings"][role="dialog"] [class*="_setCard"] button[class$="_setAdvancedHead"] {
+    background:#15182080!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_setBody"] {
+    padding:0 12px 12px!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_setRow"] {
+    flex-wrap:wrap;
+    gap:8px;
+    padding-block:10px;
+    border-color:#aebcff24!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_setLabelBox"] {
+    min-width: min(100%, 160px);
+    flex:1 1 160px;
+    overflow-wrap:anywhere;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_setSeg"] {
+    display:inline-flex;
+    gap:3px;
+    padding:3px;
+    border-radius:10px;
+    background:#171a22;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_setSeg"] button {
+    border-radius:7px!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_setSegOn"] {
+    --settings-glass-top:#9bb6ff4a;
+    --settings-glass-bottom:#688beb22;
+    --settings-glass-rim:#a9c1ff60;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] button[class$="_setDanger"] {
+    color:#ffb4b4!important;
+    border-color:#ff91914d!important;
+}
+
+/* Keep the billing tabs in view and wide tables in their own scroll region. */
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-section {
+    min-width:0;
+    background:transparent!important;
+    color:inherit;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-tabs-row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 8px;
+    margin-bottom:10px;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-tabs {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    flex:1 1 100%;
+    gap:4px;
+    padding:4px;
+    border-radius:12px;
+    background:#151820;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] button.cm-tab {
+    min-width:0;
+    padding:5px 3px!important;
+    border-radius:8px!important;
+    border-color:transparent!important;
+    box-shadow:none!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] button.cm-tab.active {
+    --settings-glass-top:#99b3ff4d;
+    --settings-glass-bottom:#688beb24;
+    border-color:#9cb6ff50!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-section :is(.cm-card,.cm-budget,.cm-community-notice,.cm-scroll) {
+    border:1px solid #aebcff24!important;
+    border-radius:12px!important;
+    background:#282c36!important;
+    box-sizing:border-box;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-card-value {
+    font-variant-numeric:tabular-nums;
+    color:#e0e9ff;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-section :is(.cm-field,.cm-card-sub,.cm-note) {
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-section .cm-scroll {
+    max-width:100%;
+    overflow-x:auto!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-table :is(th,td):first-child {
+    position:sticky;
+    left:0;
+    background:#282c36;
+    box-shadow:1px 0 #aebcff24;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] .cm-table th {
+    white-space:nowrap;
+}
+
+/* Sidebar-card settings stay readable alongside their switches on narrow screens. */
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_section"]:has(> [class$="_versionBadge"]) > [class$="_group"] {
+    padding:12px!important;
+    border:1px solid #aebcff24!important;
+    border-radius:13px!important;
+    background:linear-gradient(155deg,#2c303b,#242731)!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_group"] > [class$="_row"]:has(> [class$="_switch"]) {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+    gap:10px;
+}
+html.dsh-pocket [data-shortcut-modal="settings"][role="dialog"] [class$="_cssTextArea"] {
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    border-radius:9px!important;
+    background:#161921!important;
+    font-size:12px!important;
+    line-height:1.55!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_grid"]:has(> button[class$="_addCard"]) {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important;
+    gap:8px!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_grid"] > *:has(> button[class$="_cardMain"]),
+html.dsh-pocket [data-shortcut-modal="settings"] button[class$="_addCard"] {
+    border:1px solid #aebcff30!important;
+    border-radius:10px!important;
+    background:#181c26!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_grid"] > * > button[class$="_cardMain"] {
+    border:0!important;
+    border-radius:9px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_grid"] [class$="_cardTitle"] {
+    min-width:0;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_grid"] > button[class$="_addCard"] {
+    min-height:0!important;
+    padding:10px 12px!important;
+    border:1px dashed #aebcff50!important;
+    border-radius:10px!important;
+    background:#aebcff0a!important;
+    box-shadow:none!important;
+}
+html.dsh-pocket [data-shortcut-modal="settings"] [class$="_grid"] button[class$="_cardSettings"] {
+    margin:0 8px 8px!important;
+    width:calc(100% - 16px)!important;
+    border-radius:7px!important;
+    border-color:#aebcff24!important;
+    box-shadow:none!important;
+}
+
+/* Avoid double floating borders on inline scroll lists/menus inside a popover or menu */
+html.dsh-pocket :is(
+    [role="menu"],[role="listbox"],[data-menu],[data-popover],
+    [class$="_menu"],[class*="_menu "],
+    [class$="_popover"],[class*="_popover "],
+    [class$="_popoverCard"],[class*="_popoverCard "],
+    [class$="_dropdown"],[class*="_dropdown "]
+) :is([class$="_list"],[class*="_list "],[class$="_scroller"],[class*="_scroller "],[class$="_viewport"],[class*="_viewport "],[class$="_scrollArea"],[class*="_scrollArea "],[class$="_items"],[class*="_items "]),
+html.dsh-pocket :is([class$="_groups"],[class*="_groups "])[role="menu"] {
+    z-index:auto!important;
+    max-width:none!important;
+    background:transparent!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    border:none!important;
+    box-shadow:none!important;
+    animation:none!important;
+}
+
+/* Sticky group headers inside menus/lists need solid frosted backdrop so scrolled items don't bleed under them */
+html.dsh-pocket :is([role="menu"],[role="listbox"],[class$="_menu"],[class*="_menu "],[class$="_popover"],[class*="_popover "]) :is(
+    [data-menu-group-heading],
+    [data-group-label],
+    [class*="groupHeader" i],
+    [class*="groupLabel" i],
+    [class*="groupTitle" i],
+    [class*="sectionHeader" i],
+    [class*="sectionLabel" i],
+    [class*="sectionTitle" i],
+    [class*="providerHeader" i],
+    [class*="categoryHeader" i]
+):not(button):not([role="menuitem"]):not([role="option"]) {
+    background:rgb(32,35,44)!important;
+    z-index:5!important;
+}
+
+/* 2nd & 3rd-level true floating submenus & flyouts: elevated layer with crisp rim */
+html.dsh-pocket :is(
+    [role="menu"],[role="listbox"],[role="dialog"]:not([data-shortcut-modal="sidebar"]),
+    [class$="_menu"],[class*="_menu "],
+    [class$="_popover"],[class*="_popover "],
+    [class$="_dropdown"],[class*="_dropdown "]
+) :is(
+    [data-submenu],
+    [class$="_submenu"],[class*="_submenu "],
+    [class$="_flyout"],[class*="_flyout "]
+):not([aria-hidden="true"]),
+html.dsh-pocket :is([data-radix-popper-content-wrapper],[data-floating-ui-portal]) ~ :is([data-radix-popper-content-wrapper],[data-floating-ui-portal]) :is([role="menu"],[role="listbox"],[class$="_menu"],[class*="_menu "],[class$="_popover"],[class*="_popover "]):not([aria-hidden="true"]) {
+    z-index:1650!important;
+    background:linear-gradient(168deg,rgba(48,52,65,0.92) 0%,rgba(30,33,42,0.88) 100%)!important;
+    -webkit-backdrop-filter:blur(32px) saturate(185%)!important;
+    backdrop-filter:blur(32px) saturate(185%)!important;
+    border:1px solid rgba(255,255,255,0.22)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.26),0 22px 54px rgba(0,0,0,0.6)!important;
+    animation:dshGlassPop 190ms cubic-bezier(0.22,1,0.36,1) backwards!important;
+}
+
+/* Interactive rows & recessed inputs inside menus/dialogs */
+html.dsh-pocket :is(
+    [role="menuitem"],[role="option"],[role="menuitemradio"],[role="menuitemcheckbox"],
+    [class$="_menuItem"],[class*="_menuItem "],
+    [class$="_option"],[class*="_option "]
+) {
+    border-radius:10px!important;
+    transition:scale 140ms cubic-bezier(0.22,1,0.36,1),background-color 140ms ease!important;
+}
+html.dsh-pocket :is(
+    [role="menuitem"],[role="option"],[role="menuitemradio"],[role="menuitemcheckbox"],
+    [class$="_menuItem"],[class*="_menuItem "],
+    [class$="_option"],[class*="_option "]
+):active {
+    scale:0.975!important;
+    background:rgba(255,255,255,0.12)!important;
+}
+html.dsh-pocket :is([role="menu"],[role="listbox"],[role="dialog"]:not([data-shortcut-modal="sidebar"])) :is(input,textarea) {
+    color:rgb(236,240,248)!important;
+    background:rgba(255,255,255,0.07)!important;
+    border:1px solid rgba(255,255,255,0.14)!important;
+    border-radius:10px!important;
+}
+html.dsh-pocket :is([role="menu"],[role="listbox"],[role="dialog"]:not([data-shortcut-modal="sidebar"])) :is(input,textarea)::placeholder {
+    color:rgba(186,196,214,0.72)!important;
+}
+
+html.dsh-pocket :is([class$="_composerHero"],[class*="_composerHero "]) {
+    animation:dshHeroRise 320ms cubic-bezier(0.22,1,0.36,1) backwards!important;
+}
+
+/* Independent scale & translate compose cleanly with Floating UI transform positioning */
+@media (max-width:600px) {
+    html.dsh-pocket .dsh-ig-gallery-page .dsh-ig-studio-toolbar {
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+        height:auto;
+    }
+    html.dsh-pocket .dsh-ig-studio-toolbar > :is(.dsh-ig-studio-toolbar-left,.dsh-ig-studio-toolbar-right) {
+        display:flex;
+        flex:0 0 auto;
+        flex-wrap:wrap;
+        justify-content:flex-start;
+        min-width:0;
+        max-width:100%;
+        gap:6px;
+    }
+    html.dsh-pocket .dsh-ig-studio-toolbar :is(input,select) {
+        min-width:0;
+        max-width:100%;
+        box-sizing:border-box;
+    }
+}
+
+@keyframes dshGlassPop {
+    from { opacity:0; scale:0.95; translate:0 6px; }
+    to { opacity:1; scale:1; translate:0 0; }
+}
+@keyframes dshHeroRise {
+    from { opacity:0; translate:0 10px; }
+    to { opacity:1; translate:0 0; }
+}
+
+html.dsh-pocket dialog.pocket-gallery-sort {
+    position:fixed;
+    inset:auto;
+    margin:0;
+    box-sizing:border-box;
+    width:min(164px,calc(100vw - 16px));
+    max-height:calc(100dvh - 16px);
+    padding:5px;
+    border:1px solid #494c56;
+    border-radius:15px;
+    background:#24262c;
+    color:#f2f3f6;
+    box-shadow:0 8px 24px #0006;
+}
+.pocket-gallery-sort::backdrop { background:transparent; }
+.pocket-gallery-sort button {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    min-height:44px;
+    padding:0 12px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:inherit;
+    font:inherit;
+    font-size:14px;
+    text-align:start;
+}
+.pocket-gallery-sort button[aria-pressed="true"] { background:#353e53; color:#e1eaff; }
+.pocket-gallery-sort button[aria-pressed="true"]::after {
+    content:"";
+    width:5px;
+    height:10px;
+    border:solid #a6c4ff;
+    border-width:0 2px 2px 0;
+    transform:rotate(45deg);
+}
+.pocket-gallery-sort button:focus-visible { outline:2px solid #a6c4ff; outline-offset:-2px; }

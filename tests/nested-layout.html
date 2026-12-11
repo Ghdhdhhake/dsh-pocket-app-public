@@ -1,0 +1,30 @@
+<!doctype html>
+<html class="dsh-pocket pocket-tools" lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/pocket-mobile.css">
+<style>
+  [role="menuitem"] { height: 48px; width: 180px; }
+  [data-radix-popper-content-wrapper] { position: fixed; }
+</style>
+<main data-phase="session"><header><div class="fixture_headerActions">
+  <div data-radix-popper-content-wrapper><div role="menu">
+    <div role="menu"><button role="menuitem">Nested action</button></div>
+  </div></div>
+</div><div data-conversation-header-corner>
+  <div role="dialog"><button role="menuitem">Dialog action</button></div>
+</div></header></main>
+<output id="result">Pending</output>
+<script>
+  addEventListener('load', () => {
+    const errors = [];
+    const style = selector => getComputedStyle(document.querySelector(selector));
+    if (style('[data-radix-popper-content-wrapper]').position !== 'fixed') errors.push('menu lost anchor');
+    if (style('[role="menu"] [role="menu"]').backgroundImage === 'none') errors.push('transparent submenu');
+    for (const button of document.querySelectorAll('button')) {
+      if (button.offsetHeight !== 48 || button.offsetWidth !== 180) errors.push(button.textContent + ' resized');
+    }
+    document.querySelector('#result').textContent = errors.join(', ') || 'PASS';
+  });
+</script>
+</html>
